@@ -60,3 +60,11 @@ jobs:
           commit_message: "📝 Daily Summary: ${{ env.DATE }}"
           publish_branch: gh-pages
           enable_jekyll: true
+         
+      - name: Commit daily markdown summaries
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/summaries/
+          git diff --cached --quiet || git commit -m "chore: daily horizon summary"
+          git push
